@@ -29,5 +29,15 @@ def add_endpoint():
     return jsonify(result=add(a, b))
 
 
+@app.get("/multiply")
+def multiply_endpoint():
+    try:
+        a = float(request.args["a"])
+        b = float(request.args["b"])
+    except (KeyError, ValueError):
+        return jsonify(error="query parameters a and b must be numbers"), 400
+    return jsonify(result=a * b)
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))
