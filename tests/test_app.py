@@ -34,3 +34,9 @@ def test_add_endpoint(client):
 def test_add_endpoint_rejects_bad_input(client):
     response = client.get("/add?a=two&b=3")
     assert response.status_code == 400
+
+
+def test_multiply_endpoint(client):
+    response = client.get("/multiply?a=4&b=2.5")
+    assert response.status_code == 200
+    assert response.get_json() == {"result": 10.0}
